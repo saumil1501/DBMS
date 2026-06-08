@@ -1,0 +1,78 @@
+
+
+CREATE TABLE CUSTOMERS (
+    ID INT PRIMARY KEY,
+    NAME VARCHAR(255) NOT NULL,
+    AGE INT,
+    ADDRESS VARCHAR(255),
+    SALARY DECIMAL(10,2)
+);
+
+INSERT INTO CUSTOMERS VALUES
+(2,'Jane',35,'Bangalore',60000.00),
+(3,'Alice',28,'Mysore',45000.00),
+(4,'Bob',40,'Ooty',55000.00),
+(5,'Max',33,'Delhi',60000.00),
+(6,'Sarah',27,'Chennai',45000.00),
+(7,'Dravid',25,'Bangalore',55000.00),
+(8,'Emily',35,'Patna',60000.00),
+(9,'Mark',28,'Goa',45000.00);
+
+DELIMITER //
+
+CREATE TRIGGER trg_insert_salary
+AFTER INSERT ON CUSTOMERS
+FOR EACH ROW
+BEGIN
+    SET @my_sal_diff =
+    CONCAT('Salary inserted is ', NEW.SALARY);
+END //
+
+DELIMITER ;
+
+DELIMITER //
+
+CREATE TRIGGER trg_update_salary
+AFTER UPDATE ON CUSTOMERS
+FOR EACH ROW
+BEGIN
+    SET @my_sal_diff =
+    CONCAT('Salary difference after update is ',
+           NEW.SALARY - OLD.SALARY);
+END //
+
+DELIMITER ;
+
+DELIMITER //
+
+CREATE TRIGGER trg_delete_salary
+AFTER DELETE ON CUSTOMERS
+FOR EACH ROW
+BEGIN
+    SET @my_sal_diff =
+    CONCAT('Salary deleted is ', OLD.SALARY);
+END //
+
+DELIMITER ;
+
+
+INSERT INTO CUSTOMERS
+VALUES (10,'John',30,'Mumbai',70000.00);
+
+SELECT @my_sal_diff AS INSERT_OUTPUT;
+
+
+UPDATE CUSTOMERS
+SET SALARY = 80000.00
+WHERE ID = 10;
+
+SELECT @my_sal_diff AS UPDATE_OUTPUT;
+
+
+DELETE FROM CUSTOMERS
+WHERE ID = 10;
+
+SELECT @my_sal_diff AS DELETE_OUTPUT;
+
+-- Display Remaining Records
+SELECT * FROM CUSTOMERS;

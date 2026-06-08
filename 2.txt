@@ -1,0 +1,46 @@
+
+CREATE TABLE Employee (
+    EMPNO INT,
+    ENAME VARCHAR(50),
+    JOB VARCHAR(50),
+    MGR INT,
+    SAL DECIMAL(10,2)
+);
+
+DESC Employee;
+
+
+ALTER TABLE Employee
+ADD COMMISSION DECIMAL(10,2);
+
+DESC Employee;
+
+
+INSERT INTO Employee
+(EMPNO, ENAME, JOB, MGR, SAL, COMMISSION)
+VALUES
+(101, 'John Doe', 'Manager',   100, 5000.00, 1000.00),
+(102, 'Jane Smith', 'Developer', 101, 4000.00, 500.00),
+(103, 'Alice Johnson', 'Analyst', 101, 3500.00, NULL),
+(104, 'Bob Williams', 'Designer', 102, 4500.00, 800.00),
+(105, 'Charlie Brown', 'Assistant', 102, 3000.00, 200.00);
+
+SELECT * FROM Employee;
+
+
+UPDATE Employee
+SET JOB = 'Executive'
+WHERE EMPNO = 105;
+
+SELECT * FROM Employee;
+
+ALTER TABLE Employee
+RENAME COLUMN MGR TO MANAGER_NO;
+
+DESC Employee;
+
+
+DELETE FROM Employee
+WHERE EMPNO = 105;
+
+SELECT * FROM Employee;

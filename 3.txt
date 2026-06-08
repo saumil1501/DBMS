@@ -1,0 +1,38 @@
+
+CREATE TABLE Employee (
+    E_id INT PRIMARY KEY,
+    E_name VARCHAR(255),
+    Age INT,
+    Salary DECIMAL(10,2)
+);
+
+INSERT INTO Employee VALUES
+(2,'Jane',35,60000.00),
+(3,'Alice',28,45000.00),
+(4,'Bob',40,55000.00),
+(5,'Max',33,60000.00),
+(6,'Sarah',27,45000.00),
+(7,'Dravid',25,55000.00),
+(8,'Emily',35,60000.00),
+(9,'Mark',28,45000.00);
+
+SELECT * FROM Employee;
+
+
+SELECT COUNT(E_name) AS TotalEmployees
+FROM Employee;
+
+SELECT MAX(Age) AS MaxAge
+FROM Employee;
+
+SELECT MIN(Age) AS MinAge
+FROM Employee;
+
+SELECT E_name, Salary
+FROM Employee
+ORDER BY Salary ASC;
+
+SELECT Salary,
+       COUNT(*) AS EmployeeCount
+FROM Employee
+GROUP BY Salary;

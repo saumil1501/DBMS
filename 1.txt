@@ -1,0 +1,65 @@
+
+CREATE TABLE Employee (
+    EMPNO INT,
+    ENAME VARCHAR(50),
+    JOB VARCHAR(50),
+    MANAGER_NO INT,
+    SAL DECIMAL(10,2),
+    COMMISSION DECIMAL(10,2)
+);
+
+DESC Employee;
+
+
+CREATE USER 'student'@'localhost'
+IDENTIFIED BY '1234';
+
+GRANT ALL PRIVILEGES
+ON *.*
+TO 'student'@'localhost';
+
+FLUSH PRIVILEGES;
+
+INSERT INTO Employee
+(EMPNO, ENAME, JOB, MANAGER_NO, SAL, COMMISSION)
+VALUES
+(1, 'John Doe', 'Manager', 101, 5000.00, 1000.00),
+(2, 'Jane Smith', 'Developer', 101, 4000.00, 500.00),
+(3, 'Alice Johnson', 'Analyst', 102, 3500.00, NULL);
+
+SELECT * FROM Employee;
+
+ROLLBACK;
+
+SELECT * FROM Employee;
+
+ALTER TABLE Employee
+ADD CONSTRAINT PK_Employee_EMPNO
+PRIMARY KEY (EMPNO);
+
+ALTER TABLE Employee
+MODIFY ENAME VARCHAR(50) NOT NULL;
+
+ALTER TABLE Employee
+MODIFY JOB VARCHAR(50) NOT NULL;
+
+ALTER TABLE Employee
+MODIFY SAL DECIMAL(10,2) NOT NULL;
+
+DESC Employee;
+
+
+INSERT INTO Employee
+(EMPNO, ENAME, JOB, MANAGER_NO, SAL, COMMISSION)
+VALUES
+(1, 'John Doe', 'Manager', 101, 5000.00, 1000.00),
+(2, 'Jane Smith', 'Developer', 101, 4000.00, 500.00),
+(3, 'Alice Johnson', 'Analyst', 102, 3500.00, NULL);
+
+SELECT * FROM Employee;
+
+
+INSERT INTO Employee
+(EMPNO, ENAME, JOB, MANAGER_NO, SAL, COMMISSION)
+VALUES
+(4, NULL, NULL, NULL, NULL, NULL);

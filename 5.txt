@@ -1,0 +1,64 @@
+CREATE TABLE Employee (
+    E_id INT PRIMARY KEY,
+    E_name VARCHAR(255),
+    Age INT,
+    Salary DECIMAL(10,2)
+);
+
+
+INSERT INTO Employee VALUES
+(2,'Jane',35,60000.00),
+(3,'Alice',28,45000.00),
+(4,'Bob',40,55000.00),
+(5,'Max',33,60000.00),
+(6,'Sarah',27,45000.00),
+(7,'Dravid',25,55000.00),
+(8,'Emily',35,60000.00),
+(9,'Mark',28,45000.00);
+
+
+DELIMITER //
+
+CREATE PROCEDURE fetch_employee_data()
+BEGIN
+    DECLARE v_id INT;
+    DECLARE v_name VARCHAR(255);
+    DECLARE v_age INT;
+    DECLARE v_salary DECIMAL(10,2);
+    DECLARE done INT DEFAULT 0;
+
+    DECLARE emp_cursor CURSOR FOR
+        SELECT E_id, E_name, Age, Salary
+        FROM Employee;
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET done = 1;
+
+    OPEN emp_cursor;
+
+    read_loop: LOOP
+
+        FETCH emp_cursor
+        INTO v_id, v_name, v_age, v_salary;
+
+        IF done = 1 THEN
+            LEAVE read_loop;
+        END IF;
+
+        SELECT CONCAT(
+            'Employee ID: ', v_id,
+            ', Name: ', v_name,
+            ', Age: ', v_age,
+            ', Salary: ', v_salary
+        ) AS Employee_Info;
+
+    END LOOP;
+
+    CLOSE emp_cursor;
+
+END //
+
+DELIMITER ;
+
+-- Execute Procedure
+CALL fetch_employee_data();
